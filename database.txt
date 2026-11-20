@@ -1,0 +1,4 @@
+Pokemon: id, id-api, name, abilities, generation, moves, sprites, stats, moves, types
+Usuario: id, nome, email, senha, imagem,
+OrganizacaoTimes: id, user_id, name
+Time: id, pokemon-id, organizacao-id,
