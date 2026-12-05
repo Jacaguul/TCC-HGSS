@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { cadastrarUsuario } from '@/services/api';
+import { useRouter } from 'next/navigation';
 
 export default function UserForm() {
   const [formData, setFormData] = useState({
@@ -11,7 +12,7 @@ export default function UserForm() {
     imagem: ''
   });
   const [status, setStatus] = useState({ loading: false, error: '', success: '' });
-
+  const router = useRouter();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -27,6 +28,7 @@ export default function UserForm() {
       
       // Limpa o formulário após o sucesso
       setFormData({ nome: '', email: '', senha: '', imagem: '' });
+      router.push('/'); // Redireciona para a página de login após o cadastro
     } catch (error) {
       setStatus({ loading: false, error: error.message, success: '' });
     }
