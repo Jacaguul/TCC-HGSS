@@ -3,9 +3,9 @@ import express from "express"
 import routes from "./routes/api.js" 
 
 const app = express()
-
+const apiURL = process.env.API_URL || 'http://localhost:3001'
 const corsOptions = {
-  origin: ["http://localhost:3001"], // Permitir todas as origens
+  origin: [apiURL], // Permitir todas as origens
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Métodos permitidos
   preflightContinue: false,
   optionsSuccessStatus: 204
